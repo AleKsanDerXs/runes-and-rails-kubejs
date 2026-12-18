@@ -1,0 +1,7497 @@
+ServerEvents.tags('item', event => {
+    event.add('c:hidden_from_recipe_viewers', [
+        's_a_b:minus',
+        's_a_b:copmositearmor',
+        's_a_b:nickelalloysteel',
+        's_a_b:cardboard'
+    ])
+})
+
+ServerEvents.recipes(event => {
+
+    event.custom({
+        "type": "create:compacting",
+        "ingredients": [
+            {
+                "item": "kubejs:titan_ingot"
+            },
+            {
+                "item": "kubejs:wolfram_ingot"
+            },
+            {
+                "item": "kubejs:wolfram_ingot"
+            },
+            {
+                "item": "kubejs:titan_ingot"
+            },
+            {
+                "item": "create:iron_sheet"
+            }
+        ],
+        "results": [
+            {
+                "id": "kubejs:titanwolfram_alloy",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    event.custom({
+        "type": "create:compacting",
+        "ingredients": [
+            {
+                "item": "kubejs:titanwolfram_alloy"
+            },
+            {
+                "item": "kubejs:titanwolfram_alloy"
+            },
+            {
+                "item": "createbigcannons:bronze_block"
+            }
+        ],
+        "results": [
+            {
+                "id": "kubejs:ultimate_alloy",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: compacting_doublesteelblock.json
+    event.custom({
+        "type": "create:compacting",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "kubejs:titanwolfram_alloy"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: compacting_hardsteelblock.json
+    event.custom({
+        "type": "create:compacting",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "kubejs:ultimate_alloy"
+            },
+            {
+                "item": "kubejs:ultimate_alloy"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: compacting_steelblock.json
+    event.custom({
+        "type": "create:compacting",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "kubejs:titan_ingot"
+            },
+            {
+                "item": "kubejs:wolfram_ingot"
+            },
+            {
+                "item": "kubejs:wolfram_ingot"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_4bo.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblock_4bo",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_amt_7.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockamt_7",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:orange",
+                "count": 1
+            }
+        ]
+    })
+
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockusagrey",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockusagrey",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockusagrey",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockusagrey",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_black.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:blackdoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_blue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:bluedoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_brightred.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockbrightred",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_brown.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:browndoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_camodesert.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:sand"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcamodesert",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_camoforest.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcamoforest",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_camojungle.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcamojungle",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_camomesa.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:red_sand"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcamomesa",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_camoplains.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcamoplains",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_camoreddesert.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcamoreddesert",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_camosky.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcamosky",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_camosnow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:snow_block"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcamosnow",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_camoswamp.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcamoswamp",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_camotaiga.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcamotaiga",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_colonial.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:colonialdoublesteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_coloredparade.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcoloredparade",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_colored_29.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcolored_29",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_colored_31.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcolored_31",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_colored_32.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcolored_32",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_colored_33.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockcolored_33",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_cyan.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:cyandoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_deepslate.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockdeepslate",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_dirt.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockdirt",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_gelb.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockgelb",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_grass.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockgrass",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_grassjungle.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockgrassjungle",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_grasssnowy.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelgrasssnowy",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_grasssvanna.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockgrasssvanna",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_grassswamp.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockgrassswamp",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_grasstaiga.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockgrasstaiga",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_gray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:graydoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_green.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:greendoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_hazard.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockhazard",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_lightblue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightbluedoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_lightgray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightgraydoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_lightsky.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblocklightsky",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_lime.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:limedoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_luftwaffeyellow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockluftwaffeyellow",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_macraggeblue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:macraggebluedoublesteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_magenta.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:magenta_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:magentadoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_mycelium.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockmycelium",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_olive.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:olivedoublesteel",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_orange.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:orangedoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_panzergrau.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockpanzergrau",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_pink.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:pink_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:pinkdoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_podzol.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockpodzol",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_purple.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:purpledoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_red.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:reddoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_rotbraun.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockrotbraun",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_shipbottom.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockshipbottom",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_slate.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockslate",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_spruceleaves.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockspruceleaves",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_stone.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockstone",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_usagray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockusagrey",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_warden.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:wardendoublesteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_white.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:whitedoublesteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_doublesteelblock_yellow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:yellowdoublesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_4bo.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblock_4bo",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_amt_7.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockamt_7",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_black.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:blackhardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_blue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:bluehardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_brightred.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockbrightred",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_brown.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:brownhardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_camodesert.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:sand"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcamodesert",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_camoforest.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcamoforest",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_camojungle.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcamojungle",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_camomesa.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:red_sand"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcamomesa",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_camoplains.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcamoplains",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_camoreddesert.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcamoreddesert",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_camosky.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcamosky",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_camosnow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:snow_block"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcamosnow",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_camoswamp.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcamoswamp",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_camotaiga.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcamotaiga",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_colonial.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:colonialhardsteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_coloredparade.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcoloredparade",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_colored_29.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcolored_29",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_colored_31.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcolored_31",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_colored_32.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcolored_32",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_colored_33.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockcolored_33",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_cyan.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:cyanhardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_deepslate.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockdeepslate",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_dirt.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockdirt",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_gelb.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockgelb",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_grass.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockgrass",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_grassjungle.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockgrassjungle",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_grasssnowy.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelgrasssnowy",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_grasssvanna.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockgrasssvanna",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_grassswamp.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockgrassswamp",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_grasstaiga.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockgrasstaiga",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_gray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:grayhardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_green.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:greenhardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_hazard.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockhazard",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_lightblue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightbluehardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_lightgray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightgrayhardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_lightsky.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblocklightsky",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_lime.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:limehardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_luftwaffeyellow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockluftwaffeyellow",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_macraggeblue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:macraggebluehardsteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_magenta.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:magenta_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:magentahardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_mycelium.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockmycelium",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_olive.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:olivehardsteel",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_orange.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:orange"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:orangesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_panzergrau.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockpanzergrau",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_pink.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:pink_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:pinkhardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_podzol.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockpodzol",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_purple.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:purplehardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_red.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:redhardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_rotbraun.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockrotbraun",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_shipbottom.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockshipbottom",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_slate.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockslate",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_spruceleaves.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockspruceleaves",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_stone.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockstone",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_usagray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockusagrey",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_warden.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:wardenhardsteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_white.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:whitehardsteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "superheated"
+    })
+
+    // Рецепт из файла: mixing_hardsteelblock_yellow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:yellowhardsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_4bo.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblock_4bo",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_amt_7.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockamt_7",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_black.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:blacklightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_blue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:bluelightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_brightred.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockbrightred",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_brown.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:brownlightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_camodesert.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:sand"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelcamodesert",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_camoforest.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelcamoforest",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_camojungle.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelcamojungle",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_camomesa.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:red_sand"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelcamomesa",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_camoplains.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockcamoplains",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_camoreddesert.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockcamoreddesert",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_camosky.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockcamosky",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_camosnow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:snow_block"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelcamosnow",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_camoswamp.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelcamoswamp",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_camotaiga.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelcamotaiga",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_colonial.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:coloniallightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_coloredparade.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockcoloredparade",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_colored_29.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockcolored_29",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_colored_31.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockcolored_31",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_colored_32.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockcolored_32",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_colored_33.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockcolored_33",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_cyan.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:cyanlightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_deepslate.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockdeepslate",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_dirt.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockdirt",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_gelb.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockgelb",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_grass.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockgrass",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_grassbadlands.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            },
+            {
+                "item": "minecraft:dead_bush"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockgrassbadlands",
+                "count": 1
+            }
+        ]
+    })
+
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            },
+            {
+                "item": "minecraft:dead_bush"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockgrassbadlands",
+                "count": 1
+            }
+        ]
+    })
+
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:doublesteelblock"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            },
+            {
+                "item": "minecraft:dead_bush"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:doublesteelblockgrassbadlands",
+                "count": 1
+            }
+        ]
+    })
+
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:hardsteelblock"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            },
+            {
+                "item": "minecraft:dead_bush"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:hardsteelblockgrassbadlands",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_grassjungle.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockgrassjungle",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_grasssnowy.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelgrasssnowy",
+                "count": 1 
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_grasssvanna.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockgrasssvanna",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_grassswamp.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockgrassswamp",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_grasstaiga.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockgrasstaiga",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_gray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:graylightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_green.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:greenlightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_hazard.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockhazard",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_lightblue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightbluelightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_lightgray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightgraylightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_lightsky.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblocklightsky",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_lime.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:limelightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_luftwaffeyellow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockluftwaffeyellow",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_macraggeblue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:macraggebluelightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_magenta.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:magenta_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:magentalightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_mycelium.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockmycelium",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_olive.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:olivelightsteel",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_orange.json  
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:orangelightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_panzergrau.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockpanzergrau",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_pink.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:pink_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:pinklightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_podzol.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockpodzol",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_purple.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:purplelightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_red.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:redlightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_rotbraun.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockrotbraun",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_shipbottom.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockshipbottom",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_slate.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockslate",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_spruceleaves.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockspruceleaves",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_stone.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockstone",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_usagray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblockusagrey",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_warden.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:wardenlightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_white.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:whitelightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_lightsteelblock_yellow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:yellowlightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_rustedsteelblock.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:rustedsteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_sign_bundeswehrcross.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:bundeswehrcross",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_sign_colonialsign.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:colonialsign",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_sign_femboysign.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:pink_dye"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:femboysign",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_sign_puritysealduo.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:puritysealduo",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_sign_puritysealsolo.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:puritysealsolo",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_sign_puritysealtrio.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:puritysealtrio",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_sign_redstar.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:redstar",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_sign_whitestar.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:lightsteelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:whitestar",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_4bo.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblock_4bo",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_amt_7.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockamt_7",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_black.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:blacksteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_blue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:bluesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_brightred.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockbrightred",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_brown.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:brownsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_camodesert.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:sand"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcamodesert",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_camoforest.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcamoforest",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_camojungle.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcamojungle",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_camomesa.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:red_sand"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcamomesa",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_camoplains.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcamoplains",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_camoreddesert.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcamoreddesert",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_camosky.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcamosky",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_camosnow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:snow_block"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcamosnow",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_camoswamp.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcamoswamp",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_camotaiga.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcamotaiga",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_colonial.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:colonialsteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_coloredparade.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcoloredparade",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_colored_29.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcolored_29",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_colored_31.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcolored_31",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_colored_32.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcolored_32",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_colored_33.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockcolored_33",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_cyan.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:cyansteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_deepslate.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockdeepslate",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_dirt.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockdirt",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_gelb.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockgelb",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_grass.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockgrass",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_grassjungle.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            },
+            {
+                "item": "minecraft:green_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockgrassjungle",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_grasssnowy.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelgrasssnowy",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_grasssvanna.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockgrasssvanna",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_grassswamp.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockgrassswamp",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_grasstaiga.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockgrasstaiga",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_gray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:graysteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_green.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:greensteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_hazard.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockhazard",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_lightblue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightbluesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_lightgray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightgraysteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_lightsky.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:light_blue_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblocklightsky",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_lime.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:limesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_luftwaffeyellow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockluftwaffeyellow",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_macraggeblue.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:macraggebluesteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_magenta.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:magenta_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:magentasteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_mycelium.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockmycelium",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_olive.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:olivesteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_orange.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:orangesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_panzergrau.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            },
+            {
+                "item": "minecraft:blue_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockpanzergrau",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_pink.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:pink_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:pinksteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_podzol.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:orange_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockpodzol",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: stonecutting_steelblock_profiledsheeting.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+                "item": "s_a_b:steelblock"
+            },
+        "result": {
+                "id": "s_a_b:profiledsheeting",
+                "count": 2
+            }
+    })
+
+    // Рецепт из файла: mixing_steelblock_purple.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:purple_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:purplesteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_red.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:redsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: mixing_steelblock_rotbraun.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockrotbraun",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_shipbottom.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:red_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockshipbottom",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_slate.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:black_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockslate",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_spruceleaves.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:green_dye"
+            },
+            {
+                "item": "minecraft:brown_dye"
+            },
+            {
+                "item": "minecraft:lime_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockspruceleaves",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_stone.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockstone",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_usagray.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:gray_dye"
+            },
+            {
+                "item": "minecraft:light_gray_dye"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:steelblockusagrey",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_warden.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:black_dye"
+            },
+            {
+                "item": "minecraft:cyan_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:wardensteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_white.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:white_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:whitesteelblock",
+                "count": 1
+            }
+        ],
+        "heat_requirement": "heated"
+    })
+
+    // Рецепт из файла: mixing_steelblock_yellow.json
+    event.custom({
+        "type": "create:mixing",
+        "ingredients": [
+            {
+                "item": "s_a_b:steelblock"
+            },
+            {
+                "item": "minecraft:yellow_dye"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:yellowsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: pressing_lightsteelblock.json
+    event.custom({
+        "type": "create:pressing",
+        "ingredients": [
+            {
+                "item": "kubejs:titan_ingot"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:lightsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: pressing_rustedsteelblock.json
+    event.custom({
+        "type": "create:compacting",
+        "ingredients": [
+            {
+                "item": "s_a_b:rustedsteel"
+            },
+            {
+                "item": "s_a_b:rustedsteel"
+            },
+            {
+                "item": "s_a_b:rustedsteel"
+            },
+            {
+                "item": "s_a_b:rustedsteel"
+            }
+        ],
+        "results": [
+            {
+                "id": "s_a_b:rustedsteelblock",
+                "count": 1
+            }
+        ]
+    })
+
+    // Рецепт из файла: stonecutting_brassexclamation.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassexclamation",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_a.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassa",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_b.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassb",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_c.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassc",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_d.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassd",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_e.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasse",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_f.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassf",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_g.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassg",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_h.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassh",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_i.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassi",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_j.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassj",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_k.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasssha",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_l.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassl",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_m.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassm",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_n.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassn",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_o.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasso",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_p.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassp",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_q.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassq",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_r.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassr",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_s.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasss",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_t.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasst",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_u.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassu",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_v.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassv",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_w.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassw",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_x.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassx",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_y.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassy",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassletter_z.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassz",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassnumber_0.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brass_0",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassnumber_1.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brass_1",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassnumber_2.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brass_2",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassnumber_3.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brass_3",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassnumber_4.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brass_4",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassnumber_5.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brass_5",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassnumber_6.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brass_6",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassnumber_7.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brass_7",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassnumber_8.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brass_8",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassnumber_9.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brass_9",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_ae.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassae",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_bb.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassbb",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_cc.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasscc",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_ch.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassch",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_comma.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasscomma",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_dd.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassdd",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_dot.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassdot",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_doubledot.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassdoubledot",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_equality.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassequality",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_ff.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassff",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_gg.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassgg",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_ii.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassii",
+            "count": 1
+        }
+    })
+
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:b",
+            "count": 1
+        }
+    })
+
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:bb",
+            "count": 1
+        }
+    })
+
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:ultramar",
+            "count": 1
+        }
+    })
+
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassk",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_ll.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassll",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_minus.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassminus",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_myagkii.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassmyagkii",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_plus.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassplus",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_pp.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasspp",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_question.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassquestion",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_sh.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasssh",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_tverdii.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasstverdii",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_ultramar.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassultramar",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_uu.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassuu",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_ya.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassya",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_yi.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassyi",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_zh.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasszh",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brasssymbol_zz.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brasszz",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_brassyu.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "create:brass_sheet"
+        },
+        "result": {
+            "id": "s_a_b:brassyu",
+            "count": 1
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_b.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:brassbb",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_c.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:c",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_cc.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:cc",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_ch.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:ch",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_comma.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:comma",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_d.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:d",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_dd.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:dd",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_dot.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:dot",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_doubledot.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:doubledot",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_e.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:e",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_eight.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:eight",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_equality.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:equality",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_exclamation.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:exclamation",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_f.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:f",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_ff.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:ff",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_five.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:five",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_four.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:four",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_g.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:g",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_gg.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:gg",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_h.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:h",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_i.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:i",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_ii.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:ii",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_j.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:j",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_k.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:k",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_l.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:l",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_ll.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:ll",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_m.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:m",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_myag.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:myag",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_n.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:n",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_nine.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:nine",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_o.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:o",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_one.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:one",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_p.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:p",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_plus.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:plus",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_pp.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:pp",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_q.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:q",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_question.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:question",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_r.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:r",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_s.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:s",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_seven.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:seven",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_sh.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:sh",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_sha.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:sha",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_six.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:six",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_t.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:t",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_three.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:three",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_tverd.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:tverd",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_two.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:two",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_u.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:u",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_uu.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:uu",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_v.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:v",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_w.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:w",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_x.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:x",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_y.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:y",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_ya.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:ya",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_yi.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:yi",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_yu.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:yu",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_z.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:z",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_zero.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:zero",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_zh.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:zh",
+            "count": 4
+        }
+    })
+
+    // Рецепт из файла: stonecutting_letter_zz.json
+    event.custom({
+        "type": "minecraft:stonecutting",
+        "ingredient": {
+            "item": "s_a_b:lightsteelblock"
+        },
+        "result": {
+            "id": "s_a_b:zz",
+            "count": 4
+        }
+    })
+})

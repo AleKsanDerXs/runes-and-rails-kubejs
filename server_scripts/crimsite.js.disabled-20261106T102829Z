@@ -1,0 +1,6 @@
+// Automatically generated KubeJS recipe
+ServerEvents.recipes(event => {
+    const { create } = event.recipes;
+
+    event.recipes.createMixing('create:crimsite', ['minecraft:gravel', '5x minecraft:iron_nugget', '100x minecraft:lava']);
+});

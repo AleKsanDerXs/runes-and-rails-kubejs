@@ -1,0 +1,7 @@
+ServerEvents.recipes(event => {
+    event.recipes.createCrushing([
+    CreateItem.of('cgs:lead_nugget', 0.5),
+    CreateItem.of('cgs:lead_nugget', 0.1)
+], 'minecraft:basalt')})
+
+//посхалко от Inter_Kot

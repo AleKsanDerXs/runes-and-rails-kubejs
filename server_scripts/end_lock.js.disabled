@@ -1,0 +1,166 @@
+// Временный запрет Энда. По умолчанию Энд ЗАКРЫТ, пока оператор не откроет его командой или не наступит заданное время.
+//
+//   /endlock status            - состояние
+//   /endlock open              - открыть Энд насовсем
+//   /endlock close             - закрыть снова (сбрасывает и дату открытия)
+//   /endlock until <гггг-мм-дд> <чч:мм>   - закрыт до этого момента (время UTC), потом откроется сам
+//   /endlock testreturn        - вернуть себя на свой спавн (проверка возврата из Энда на операторе)
+//
+// Что делает:
+//  1) правый клик глазом Эндера по рамке портала отменяется (портал открыть нельзя);
+//  2) раз в 5 секунд игроки, оказавшиеся в Энде (открытый портал, другой мод), возвращаются на свой спавн (кровать/якорь, иначе общий спавн мира);
+//  3) операторы (уровень 2+) не ограничиваются, чтобы можно было тестировать.
+// Состояние хранится в persistentData мира (переживает перезапуски). Нагрузка: одно событие на правый клик по рамке
+// и один обход списка игроков раз в 100 тиков.
+
+var END_ID = 'minecraft:the_end'
+var K_OPEN = 'endlock_open'
+var K_AT = 'endlock_open_at'
+var MSG_DEFAULT = 'Энд пока закрыт. Дата открытия будет объявлена позже.'
+
+function endLocked(server) {
+    var d = server.persistentData
+    if (d.getBoolean(K_OPEN)) return false
+    var at = d.getLong(K_AT)
+    if (at > 0 && Date.now() >= at) return false
+    return true
+}
+
+function pad(n) { return (n < 10 ? '0' : '') + n }
+
+function fmtUtc(ms) {
+    var t = new Date(ms)
+    return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate()) + ' ' + pad(t.getUTCHours()) + ':' + pad(t.getUTCMinutes()) + ' UTC'
+}
+
+function lockMessage(server) {
+    var at = server.persistentData.getLong(K_AT)
+    if (at > 0) return 'Энд пока закрыт. Он откроется ' + fmtUtc(at) + '.'
+    return MSG_DEFAULT
+}
+
+function isOp(player) {
+    try { return player.hasPermissions(2) } catch (e) { return false }
+}
+
+// 1) Нельзя открыть портал глазом Эндера
+BlockEvents.rightClicked('minecraft:end_portal_frame', function (event) {
+    try {
+        if (!event.item || event.item.id != 'minecraft:ender_eye') return
+        if (isOp(event.player) || !endLocked(event.server)) return
+        event.cancel()
+        if (String(event.hand) == 'MAIN_HAND') event.player.tell(Text.red(lockMessage(event.server)))
+    } catch (e) {
+        console.error('[end_lock] rightClicked: ' + e)
+    }
+})
+
+// 2) Страховка: кто оказался в Энде, возвращается на СВОЙ спавн (кровать / якорь возрождения; нет - общий спавн мира)
+function dimId(p) {
+    var d = String(p.level.dimension)          // 'minecraft:the_end' или 'ResourceKey[minecraft:dimension / minecraft:the_end]'
+    var i = d.indexOf('/')
+    return i >= 0 ? d.substring(i + 1, d.length - 1).trim() : d
+}
+
+function spawnTarget(server, p) {
+    var pos = null, dim = 'minecraft:overworld'
+    try {
+        pos = p.respawnPosition
+        if (pos != null) {
+            var rd = String(p.respawnDimension)
+            var i = rd.indexOf('/')
+            dim = i >= 0 ? rd.substring(i + 1, rd.length - 1).trim() : rd
+            if (dim == END_ID) pos = null
+            // кровать/якорь могли быть сломаны: проверяем блок (только для Обычного мира, где у нас кровати)
+            if (pos != null && dim == 'minecraft:overworld') {
+                var bid = String(server.overworld().getBlockState(pos).block.id)
+                if (bid.indexOf('bed') < 0 && bid.indexOf('respawn_anchor') < 0) pos = null
+            }
+        }
+    } catch (e) {
+        console.error('[end_lock] respawn position: ' + e)
+        pos = null
+    }
+    if (pos == null) {
+        pos = server.overworld().sharedSpawnPos
+        dim = 'minecraft:overworld'
+        return { x: pos.x + 0.5, y: pos.y, z: pos.z + 0.5, dim: dim, own: false }
+    }
+    return { x: pos.x + 0.5, y: pos.y + 0.6, z: pos.z + 0.5, dim: dim, own: true }
+}
+
+function returnPlayer(server, p) {
+    var t = spawnTarget(server, p)
+    server.runCommandSilent('execute in ' + t.dim + ' run tp ' + p.username + ' ' + t.x.toFixed(2) + ' ' + t.y.toFixed(2) + ' ' + t.z.toFixed(2))
+    p.tell(Text.red(lockMessage(server)))
+    console.info('[end_lock] ' + p.username + ' returned from the End to ' + (t.own ? 'own spawn' : 'world spawn') + ' ' + t.dim + ' ' + t.x.toFixed(1) + ' ' + t.y.toFixed(1) + ' ' + t.z.toFixed(1))
+}
+
+ServerEvents.tick(function (event) {
+    try {
+        var server = event.server
+        if (server.tickCount % 100 != 0) return
+        if (!endLocked(server)) return
+        var players = server.players
+        for (var i = 0; i < players.length; i++) {
+            var p = players[i]
+            if (dimId(p) != END_ID || isOp(p)) continue
+            returnPlayer(server, p)
+        }
+    } catch (e) {
+        console.error('[end_lock] tick: ' + e)
+    }
+})
+
+// Команды (только операторы уровня 2+)
+ServerEvents.commandRegistry(function (event) {
+    var Commands = event.commands
+    var Arguments = event.arguments
+    function need2(src) { return src.hasPermission(2) }
+
+    event.register(
+        Commands.literal('endlock')
+            .requires(need2)
+            .then(Commands.literal('status').executes(function (ctx) {
+                var server = ctx.source.server
+                var at = server.persistentData.getLong(K_AT)
+                var open = !endLocked(server)
+                ctx.source.sendSuccess(Text.of('Энд: ' + (open ? 'ОТКРЫТ' : 'ЗАКРЫТ') + (at > 0 ? ' (дата открытия ' + fmtUtc(at) + ')' : '') +
+                    (server.persistentData.getBoolean(K_OPEN) ? ' [открыт командой]' : '')), false)
+                return 1
+            }))
+            .then(Commands.literal('testreturn').executes(function (ctx) {
+                var p = ctx.source.player
+                if (p == null) return 0
+                returnPlayer(ctx.source.server, p)          // проверка возврата на себе (оператор не ограничен, поэтому отдельная команда)
+                return 1
+            }))
+            .then(Commands.literal('open').executes(function (ctx) {
+                var d = ctx.source.server.persistentData
+                d.putBoolean(K_OPEN, true)
+                ctx.source.sendSuccess(Text.green('Энд открыт.'), true)
+                return 1
+            }))
+            .then(Commands.literal('close').executes(function (ctx) {
+                var d = ctx.source.server.persistentData
+                d.putBoolean(K_OPEN, false)
+                d.putLong(K_AT, 0)
+                ctx.source.sendSuccess(Text.yellow('Энд закрыт (без даты открытия).'), true)
+                return 1
+            }))
+            .then(Commands.literal('until')
+                .then(Commands.argument('when', Arguments.GREEDY_STRING.create(event)).executes(function (ctx) {
+                    var text = String(Arguments.GREEDY_STRING.getResult(ctx, 'when')).trim().replace(/\s+/, 'T')
+                    var ms = Date.parse(text + ':00Z')
+                    if (isNaN(ms)) {
+                        ctx.source.sendFailure(Text.red('Формат: /endlock until 2026-12-31 18:00 (время UTC)'))
+                        return 0
+                    }
+                    var d = ctx.source.server.persistentData
+                    d.putBoolean(K_OPEN, false)
+                    d.putLong(K_AT, ms)
+                    ctx.source.sendSuccess(Text.yellow('Энд закрыт до ' + fmtUtc(ms) + ', потом откроется сам.'), true)
+                    return 1
+                })))
+    )
+})

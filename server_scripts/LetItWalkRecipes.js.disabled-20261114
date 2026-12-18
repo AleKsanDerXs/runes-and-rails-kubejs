@@ -1,0 +1,71 @@
+ServerEvents.recipes(event => {
+
+    event.remove([
+        { output: 'let_it_walk:jet_foot' },
+        { output: 'let_it_walk:stabilization_module' },
+        { output: 'let_it_walk:pilot_controls' },
+        { output: 'let_it_walk:klaxium_ingot' }
+    ])
+
+    event.shaped(
+        Item.of('let_it_walk:jet_foot', 1), 
+        [
+            ' A ', 
+            'DCD',
+            ' B '
+        ],
+        {
+            A: 'let_it_walk:leg_foot',  
+            B: 'let_it_walk:jet_nozzle',
+            C: 'createpropulsion:thruster',
+            D: 'kubejs:ultimate_alloy'
+        }
+    )
+
+    event.recipes.create.crushing(
+        [
+            CreateItem.of('kubejs:titan_ore', 0.000001) //0.000001 - 1 к 100к
+        ],
+        'minecraft:crying_obsidian'
+    )
+    
+    event.shaped(
+        Item.of('let_it_walk:pilot_controls', 1),
+        [
+            ' A ',
+            'CBC',
+            ' D '
+        ],
+        {
+            A: 'create:transmitter',
+            B: 'create:electron_tube',
+            C: 'create:analog_lever',
+            D: 'let_it_walk:klaxium_casing'
+        }
+    )
+
+    event.recipes.create.mixing(
+    'let_it_walk:klaxium_ingot', 
+    [
+        '2x minecraft:copper_ingot', 
+        'kubejs:titan_ingot',        
+        Fluid.of('minecraft:lava', 250) 
+    ]
+).heated()
+
+    let inter = 'let_it_walk:incomplete_stabilization_module' 
+
+    event.recipes.create.sequenced_assembly(
+        [
+            'let_it_walk:stabilization_module' 
+        ],
+        'create:precision_mechanism', 
+        [
+            event.recipes.create.deploying(inter, [inter, 'create:electron_tube']),
+            event.recipes.create.deploying(inter, [inter, 'let_it_walk:klaxium_ingot']),
+            event.recipes.create.deploying(inter, [inter, 'let_it_walk:klaxium_ingot']),
+            event.recipes.create.pressing(inter, inter)
+        ]
+    ).transitionalItem(inter).loops(2)
+
+})

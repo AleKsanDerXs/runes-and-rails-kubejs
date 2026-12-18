@@ -1,0 +1,6 @@
+// Automatically generated KubeJS recipe
+ServerEvents.recipes(event => {
+    const { create } = event.recipes;
+
+    event.recipes.createMixing('create:asurine', ['3x minecraft:clay_ball', 'minecraft:flint', '100x minecraft:water']);
+});

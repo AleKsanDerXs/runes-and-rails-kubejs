@@ -1,0 +1,24 @@
+name: Deploy KubeJS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-kubejs
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python -m pip install paramiko==3.5.1
+      - name: Upload tracked KubeJS files over SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_HOST_KEY: ${{ secrets.SFTP_HOST_KEY }}
+        run: python .github/upload.py

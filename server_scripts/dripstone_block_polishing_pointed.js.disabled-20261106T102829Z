@@ -1,0 +1,4 @@
+// Автоматически сгенерированный рецепт
+ServerEvents.recipes(event => {
+    event.recipes.createSandpaperPolishing('2x minecraft:pointed_dripstone', 'minecraft:dripstone_block');
+});

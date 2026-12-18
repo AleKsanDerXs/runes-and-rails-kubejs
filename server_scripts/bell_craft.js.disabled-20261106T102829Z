@@ -1,0 +1,13 @@
+// Автоматически сгенерированный рецепт
+ServerEvents.recipes(event => {
+    event.shaped('minecraft:bell', [
+    'sss',
+    'gig',
+    'gag'
+], {
+    's': 'minecraft:stick',
+    'g': 'minecraft:gold_ingot',
+    'i': 'minecraft:iron_ingot',
+    'a': 'minecraft:air',
+});
+});
