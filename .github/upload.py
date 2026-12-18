@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import os
 from pathlib import Path, PurePosixPath
 import stat
@@ -15,6 +16,16 @@ client.set_missing_host_key_policy(paramiko.RejectPolicy())
 client.connect(host, port=port, username=os.environ["SFTP_USER"], password=os.environ["SFTP_PASSWORD"], look_for_keys=False, allow_agent=False, timeout=30)
 sftp = client.open_sftp()
 try:
+    if os.environ.get("VERIFY_ONLY") == "true":
+        digest = hashlib.sha256()
+        for name in ("server_scripts/SABRecipesW2.js", "startup_scripts/sabra_ingots.js"):
+            with sftp.open("/kubejs/" + name, "rb") as remote_file:
+                digest.update(remote_file.read())
+                digest.update(b"\0")
+        if digest.hexdigest() != os.environ["SFTP_VERIFY_SHA256"]:
+            raise RuntimeError("Destination does not match the expected production snapshot")
+        print("SFTP destination matches production snapshot")
+        raise SystemExit(0)
     paths = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
     allowed = {"data", "server_scripts", "startup_scripts"}
     for name in filter(None, paths):

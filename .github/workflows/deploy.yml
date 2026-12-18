@@ -1,6 +1,11 @@
 name: Deploy KubeJS
 on:
   workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Check connection and destination without uploading
+        type: boolean
+        default: true
 permissions:
   contents: read
 concurrency:
@@ -21,4 +26,6 @@ jobs:
           SFTP_USER: ${{ secrets.SFTP_USER }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
           SFTP_HOST_KEY: ${{ secrets.SFTP_HOST_KEY }}
+          SFTP_VERIFY_SHA256: ${{ secrets.SFTP_VERIFY_SHA256 }}
+          VERIFY_ONLY: ${{ inputs.verify_only }}
         run: python .github/upload.py
