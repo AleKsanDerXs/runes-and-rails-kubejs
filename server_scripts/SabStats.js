@@ -1,9 +1,9 @@
 const armorGroups = [
     {
         tag: 'modpack:light_armor',
-        toughness: 15,
+        toughness: 12,
         hardness: 1,
-        mass: 3,
+        mass: 2,
         blocks: [
             "s_a_b:lightsteelblockmycelium", "s_a_b:blacklightsteelblock", "s_a_b:greenlightsteelblock", "s_a_b:graylightsteelblock",
             "s_a_b:lightsteelblockgelb", "s_a_b:lightsteelblock", "s_a_b:whitelightsteelblock", "s_a_b:pinklightsteelblock",
@@ -24,7 +24,7 @@ const armorGroups = [
     },
     {
         tag: 'modpack:basic_armor',
-        toughness: 20,
+        toughness: 16,
         hardness: 1,
         mass: 3,
         blocks: [
@@ -46,8 +46,8 @@ const armorGroups = [
     },
     {
         tag: 'modpack:double_armor',
-        toughness: 25,
-        hardness: 1,
+        toughness: 24,
+        hardness: 1.5,
         mass : 4, 
         blocks: [
             "s_a_b:greendoublesteelblock", "s_a_b:doublesteelblockcamosky", "s_a_b:doublesteelblockcoloredparade", "s_a_b:pinkdoublesteelblock",
@@ -69,7 +69,7 @@ const armorGroups = [
     },
     {
         tag: 'modpack:hard_armor',
-        toughness: 30,
+        toughness: 32,
         hardness: 2,
         mass: 6,
         blocks: [
@@ -93,6 +93,7 @@ const armorGroups = [
 ];
 
 ServerEvents.tags('block', event => {
+    event.remove('create:safe_nbt', 'simulated:steering_wheel');
     armorGroups.forEach(group => {
         event.add(group.tag, group.blocks);
     });
