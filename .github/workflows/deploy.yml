@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       verify_only:
-        description: Check connection and destination without uploading
+        description: Preview changes without uploading
         type: boolean
         default: true
 permissions:
@@ -18,14 +18,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - run: python -m pip install paramiko==3.5.1
-      - name: Upload tracked KubeJS files over SFTP
+      - run: python -m pip install asyncssh==2.24.2
+      - name: Compare and upload KubeJS changes
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
           SFTP_HOST_KEY: ${{ secrets.SFTP_HOST_KEY }}
-          SFTP_VERIFY_SHA256: ${{ secrets.SFTP_VERIFY_SHA256 }}
           VERIFY_ONLY: ${{ inputs.verify_only }}
         run: python .github/upload.py

@@ -1,52 +1,102 @@
-import base64
-import hashlib
+import asyncio
 import os
-from pathlib import Path, PurePosixPath
 import stat
 import subprocess
-import paramiko
+from pathlib import Path, PurePosixPath
+from uuid import uuid4
 
-host = os.environ["SFTP_HOST"]
-port = int(os.environ["SFTP_PORT"])
-key_type, key_data = os.environ["SFTP_HOST_KEY"].split()[:2]
-key = paramiko.PKey.from_type_string(key_type, base64.b64decode(key_data))
-client = paramiko.SSHClient()
-client.get_host_keys().add(f"[{host}]:{port}" if port != 22 else host, key_type, key)
-client.set_missing_host_key_policy(paramiko.RejectPolicy())
-client.connect(host, port=port, username=os.environ["SFTP_USER"], password=os.environ["SFTP_PASSWORD"], look_for_keys=False, allow_agent=False, timeout=30)
-sftp = client.open_sftp()
-try:
-    if os.environ.get("VERIFY_ONLY") == "true":
-        digest = hashlib.sha256()
-        for name in ("server_scripts/SABRecipesW2.js", "startup_scripts/sabra_ingots.js"):
-            with sftp.open("/kubejs/" + name, "rb") as remote_file:
-                digest.update(remote_file.read())
-                digest.update(b"\0")
-        if digest.hexdigest() != os.environ["SFTP_VERIFY_SHA256"]:
-            raise RuntimeError("Destination does not match the expected production snapshot")
-        print("SFTP destination matches production snapshot")
-        raise SystemExit(0)
-    paths = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
-    allowed = {"data", "server_scripts", "startup_scripts"}
-    for name in filter(None, paths):
+import asyncssh
+
+TARGET = PurePosixPath("/kubejs")
+ALLOWED_DIRS = {"data", "server_scripts", "startup_scripts"}
+EXCLUDED = {"server_scripts/helper_commands.js"}
+
+
+def tracked_files():
+    names = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+    files = []
+    for name in filter(None, names):
         path = PurePosixPath(name)
-        if not (path.parts[0] in allowed or name == "config/common.json"):
+        if name in EXCLUDED or (path.parts[0] not in ALLOWED_DIRS and name != "config/common.json"):
             continue
         local = Path(name)
-        if not local.is_file() or local.is_symlink():
-            raise ValueError(f"Invalid file: {name}")
-        remote = PurePosixPath("/kubejs") / path
-        current = PurePosixPath("/kubejs")
-        for part in path.parts[:-1]:
-            current /= part
-            try:
-                info = sftp.stat(str(current))
-                if not stat.S_ISDIR(info.st_mode):
-                    raise ValueError(f"Not a directory: {current}")
-            except FileNotFoundError:
-                sftp.mkdir(str(current))
-        sftp.put(str(local), str(remote))
-        print(f"Uploaded {name}", flush=True)
-finally:
-    sftp.close()
-    client.close()
+        if local.is_symlink() or not local.is_file():
+            raise ValueError(f"Expected a regular file: {name}")
+        files.append((local, TARGET / path))
+    return files
+
+
+async def plan_changes(sftp, files):
+    root = await sftp.lstat(str(TARGET))
+    if not stat.S_ISDIR(root.permissions or 0):
+        raise ValueError("Expected a KubeJS directory")
+
+    parents = {parent for _, remote in files for parent in remote.parents if TARGET in parent.parents}
+    directories = [TARGET, *sorted(parents, key=lambda path: (len(path.parts), path))]
+    listings = {}
+    missing = []
+    for directory in directories:
+        if directory != TARGET:
+            attrs = listings[directory.parent].get(directory.name)
+            if attrs is None:
+                missing.append(directory)
+                listings[directory] = {}
+                continue
+            if not stat.S_ISDIR(attrs.permissions or 0):
+                raise ValueError(f"Expected a directory: {directory}")
+        listings[directory] = {entry.filename: entry.attrs for entry in await sftp.readdir(str(directory))}
+
+    parallel = asyncio.Semaphore(24)
+
+    async def differs(local, remote):
+        attrs = listings[remote.parent].get(remote.name)
+        if attrs is None:
+            return True
+        if not stat.S_ISREG(attrs.permissions or 0):
+            raise ValueError(f"Expected a regular server file: {remote}")
+        data = local.read_bytes()
+        if attrs.size != len(data):
+            return True
+        async with parallel:
+            async with sftp.open(str(remote), "rb") as file:
+                return await file.read(len(data) + 1) != data
+
+    changed = await asyncio.gather(*(differs(*pair) for pair in files))
+    return missing, [pair for pair, needs_upload in zip(files, changed) if needs_upload]
+
+
+async def main():
+    host = os.environ["SFTP_HOST"]
+    port = int(os.environ["SFTP_PORT"])
+    key_type, key_data = os.environ["SFTP_HOST_KEY"].split()[:2]
+    address = f"[{host}]:{port}" if port != 22 else host
+    known_hosts = f"{address} {key_type} {key_data}\n".encode()
+    files = tracked_files()
+    async with asyncssh.connect(
+        host, port=port, username=os.environ["SFTP_USER"], password=os.environ["SFTP_PASSWORD"],
+        known_hosts=known_hosts, client_keys=[], agent_path=None, connect_timeout=30,
+    ) as connection:
+        async with connection.start_sftp_client() as sftp:
+            missing, changed = await plan_changes(sftp, files)
+            print(f"Unchanged: {len(files) - len(changed)}. New or different: {len(changed)}.", flush=True)
+            if os.environ.get("VERIFY_ONLY") == "true":
+                print("Preview complete. No files uploaded.")
+                return
+            for directory in missing:
+                await sftp.mkdir(str(directory))
+            for local, remote in changed:
+                temporary = remote.with_name(f".kubejs-upload-{uuid4().hex}.tmp")
+                try:
+                    await sftp.put(local, str(temporary))
+                    await sftp.posix_rename(str(temporary), str(remote))
+                except (asyncssh.SFTPError, OSError):
+                    try:
+                        await sftp.remove(str(temporary))
+                    except asyncssh.SFTPError:
+                        pass
+                    raise
+            print(f"Uploaded: {len(changed)}.")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
