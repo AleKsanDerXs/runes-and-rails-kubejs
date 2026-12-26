@@ -55,11 +55,19 @@ async def plan_changes(sftp, files):
         if not stat.S_ISREG(attrs.permissions or 0):
             raise ValueError(f"Expected a regular server file: {remote}")
         data = local.read_bytes()
-        if attrs.size != len(data):
+        text_file = local.suffix in {".js", ".json"} or ".js." in local.name
+        if text_file:
+            # Windows and Linux checkouts may represent the same script with different newlines.
+            data = data.replace(b"\r\n", b"\n")
+        max_size = len(data) + (data.count(b"\n") if text_file else 0)
+        if attrs.size is None or not len(data) <= attrs.size <= max_size:
             return True
         async with parallel:
             async with sftp.open(str(remote), "rb") as file:
-                return await file.read(len(data) + 1) != data
+                remote_data = await file.read(attrs.size + 1)
+        if text_file:
+            remote_data = remote_data.replace(b"\r\n", b"\n")
+        return remote_data != data
 
     changed = await asyncio.gather(*(differs(*pair) for pair in files))
     return missing, [pair for pair, needs_upload in zip(files, changed) if needs_upload]
