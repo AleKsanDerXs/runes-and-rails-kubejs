@@ -3,7 +3,6 @@ import os
 import stat
 import subprocess
 from pathlib import Path, PurePosixPath
-from uuid import uuid4
 
 import asyncssh
 
@@ -93,16 +92,13 @@ async def main():
             for directory in missing:
                 await sftp.mkdir(str(directory))
             for local, remote in changed:
-                temporary = remote.with_name(f".kubejs-upload-{uuid4().hex}.tmp")
-                try:
-                    await sftp.put(local, str(temporary))
-                    await sftp.posix_rename(str(temporary), str(remote))
-                except (asyncssh.SFTPError, OSError):
-                    try:
-                        await sftp.remove(str(temporary))
-                    except asyncssh.SFTPError:
-                        pass
-                    raise
+                # Wings refuses to rename over an existing path. Write the selected file directly.
+                data = local.read_bytes()
+                async with sftp.open(str(remote), "wb") as uploaded:
+                    await uploaded.write(data)
+                async with sftp.open(str(remote), "rb") as uploaded:
+                    if await uploaded.read(len(data) + 1) != data:
+                        raise RuntimeError(f"Upload verification failed: {remote}")
             print(f"Uploaded: {len(changed)}.")
 
 
